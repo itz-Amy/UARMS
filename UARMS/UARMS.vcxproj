@@ -133,6 +133,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Admin.h" />
+    <ClInclude Include="DatabaseConfig.h" />
     <ClInclude Include="Faculty.h" />
     <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
