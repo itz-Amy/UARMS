@@ -1,4 +1,5 @@
 #pragma once
+#include "DatabaseConfig.h"
 
 
 
@@ -22,9 +23,7 @@ namespace UARMS {
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
-		String^ ConnectionStr = "datasource = localhost;port=3306;"
-			"username = root; password = mysql; database = uarms;"
-			"SslMode = none;";
+		
 		int globalCourseID = 0;
 
 	public:
@@ -45,7 +44,7 @@ namespace UARMS {
 		}
 		void LoadProgrammes() {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			DataTable^ dt = gcnew DataTable();
 			MySqlDataAdapter^ da = gcnew MySqlDataAdapter("SELECT id, Programme FROM programmes ORDER BY Programme", sqlConn);
 			da->Fill(dt);
@@ -57,7 +56,7 @@ namespace UARMS {
 
 		void LoadData() {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			DataTable^ dt = gcnew DataTable();
 			MySqlDataAdapter^ da = gcnew MySqlDataAdapter(
 				"SELECT c.id, p.Programme, c.`Level`, c.Semester, c.CourseCode, c.CourseTitle, c.CourseCredit "
@@ -438,7 +437,7 @@ namespace UARMS {
 		if (!FieldsValid()) { return; }
 		try {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -484,7 +483,7 @@ namespace UARMS {
 		}
 		try {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -521,7 +520,7 @@ namespace UARMS {
 		if (!FieldsValid()) { return; }
 		try {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -553,7 +552,7 @@ namespace UARMS {
 		}
 		try {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
