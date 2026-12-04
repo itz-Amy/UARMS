@@ -1,5 +1,11 @@
 #pragma once
 #include "Person.h"
+#include "frmDepartment.h"
+#include "frmProgrammes.h"
+#include "frmCourses.h"
+#include "frmStudent.h"
+#include "frmStaff.h"
+
 
 
 namespace UARMS {
@@ -72,9 +78,10 @@ namespace UARMS {
 			this->addCourseMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
-			//
+			// 
 			// menuStrip1
-			//
+			// 
+			this->menuStrip1->GripMargin = System::Windows::Forms::Padding(2, 2, 0, 2);
 			this->menuStrip1->ImageScalingSize = System::Drawing::Size(24, 24);
 			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(4) {
 				this->studentMenu, this->facultyMenu,
@@ -85,100 +92,109 @@ namespace UARMS {
 			this->menuStrip1->Size = System::Drawing::Size(1083, 33);
 			this->menuStrip1->TabIndex = 1;
 			this->menuStrip1->Text = L"menuStrip1";
-			//
+			// 
 			// studentMenu
-			//
+			// 
 			this->studentMenu->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
-				this->registerCourseMenu, this->viewGradesMenu
+				this->registerCourseMenu,
+					this->viewGradesMenu
 			});
 			this->studentMenu->Name = L"studentMenu";
 			this->studentMenu->Size = System::Drawing::Size(89, 29);
 			this->studentMenu->Text = L"Student";
-			//
+			// 
 			// registerCourseMenu
-			//
+			// 
 			this->registerCourseMenu->Name = L"registerCourseMenu";
 			this->registerCourseMenu->Size = System::Drawing::Size(237, 34);
 			this->registerCourseMenu->Text = L"Register Course";
-			//
+			this->registerCourseMenu->Click += gcnew System::EventHandler(this, &frmMain::registerCourseMenu_Click);
+			// 
 			// viewGradesMenu
-			//
+			// 
 			this->viewGradesMenu->Name = L"viewGradesMenu";
 			this->viewGradesMenu->Size = System::Drawing::Size(237, 34);
 			this->viewGradesMenu->Text = L"View Grades";
-			//
+			// 
 			// facultyMenu
-			//
+			// 
 			this->facultyMenu->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
-				this->enterGradesMenu, this->generateReportMenu
+				this->enterGradesMenu,
+					this->generateReportMenu
 			});
 			this->facultyMenu->Name = L"facultyMenu";
 			this->facultyMenu->Size = System::Drawing::Size(82, 29);
 			this->facultyMenu->Text = L"Faculty";
-			//
+			// 
 			// enterGradesMenu
-			//
+			// 
 			this->enterGradesMenu->Name = L"enterGradesMenu";
 			this->enterGradesMenu->Size = System::Drawing::Size(242, 34);
 			this->enterGradesMenu->Text = L"Enter Grades";
-			//
+			// 
 			// generateReportMenu
-			//
+			// 
 			this->generateReportMenu->Name = L"generateReportMenu";
 			this->generateReportMenu->Size = System::Drawing::Size(242, 34);
 			this->generateReportMenu->Text = L"Generate Report";
-			//
+			// 
 			// administrationMenu
-			//
+			// 
 			this->administrationMenu->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
-				this->registerStudentMenu, this->registerFacultyMenu
+				this->registerStudentMenu,
+					this->registerFacultyMenu
 			});
 			this->administrationMenu->Name = L"administrationMenu";
 			this->administrationMenu->Size = System::Drawing::Size(145, 29);
 			this->administrationMenu->Text = L"Administration";
-			//
+			// 
 			// registerStudentMenu
-			//
+			// 
 			this->registerStudentMenu->Name = L"registerStudentMenu";
-			this->registerStudentMenu->Size = System::Drawing::Size(243, 34);
+			this->registerStudentMenu->Size = System::Drawing::Size(270, 34);
 			this->registerStudentMenu->Text = L"Register Student";
-			//
+			this->registerStudentMenu->Click += gcnew System::EventHandler(this, &frmMain::registerStudentMenu_Click);
+			// 
 			// registerFacultyMenu
-			//
+			// 
 			this->registerFacultyMenu->Name = L"registerFacultyMenu";
-			this->registerFacultyMenu->Size = System::Drawing::Size(243, 34);
+			this->registerFacultyMenu->Size = System::Drawing::Size(270, 34);
 			this->registerFacultyMenu->Text = L"Register Faculty";
-			//
+			this->registerFacultyMenu->Click += gcnew System::EventHandler(this, &frmMain::registerFacultyMenu_Click);
+			// 
 			// systemSetupMenu
-			//
+			// 
 			this->systemSetupMenu->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
-				this->addDepartmentMenu, this->addProgrammeMenu,
-					this->addCourseMenu
+				this->addDepartmentMenu,
+					this->addProgrammeMenu, this->addCourseMenu
 			});
 			this->systemSetupMenu->Name = L"systemSetupMenu";
 			this->systemSetupMenu->Size = System::Drawing::Size(136, 29);
 			this->systemSetupMenu->Text = L"System Setup";
-			//
+			// 
 			// addDepartmentMenu
-			//
+			// 
 			this->addDepartmentMenu->Name = L"addDepartmentMenu";
 			this->addDepartmentMenu->Size = System::Drawing::Size(248, 34);
 			this->addDepartmentMenu->Text = L"Add Department";
-			//
+			this->addDepartmentMenu->Click += gcnew System::EventHandler(this, &frmMain::addDepartmentMenu_Click);
+			// 
 			// addProgrammeMenu
-			//
+			// 
 			this->addProgrammeMenu->Name = L"addProgrammeMenu";
 			this->addProgrammeMenu->Size = System::Drawing::Size(248, 34);
 			this->addProgrammeMenu->Text = L"Add Programme";
-			//
+			this->addProgrammeMenu->Click += gcnew System::EventHandler(this, &frmMain::addProgrammeMenu_Click);
+			// 
 			// addCourseMenu
-			//
+			// 
 			this->addCourseMenu->Name = L"addCourseMenu";
 			this->addCourseMenu->Size = System::Drawing::Size(248, 34);
 			this->addCourseMenu->Text = L"Add Course";
-			//
+			this->addCourseMenu->Click += gcnew System::EventHandler(this, &frmMain::addCourseMenu_Click);
+			// 
 			// frmMain
-			//
+			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(1083, 635);
@@ -217,5 +233,40 @@ namespace UARMS {
 			e->Cancel = true;   // stay open
 		}
 	}
-	};
+	
+private: System::Void addDepartmentMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	UARMS::frmDepartment frmDept;
+	frmDept.ShowDialog();
+}
+
+private: System::Void addProgrammeMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	UARMS::frmProgrammes frmProg;
+	frmProg.ShowDialog();
+}
+private: System::Void addCourseMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	UARMS::frmCourses frmCourse;
+	frmCourse.ShowDialog();
+}
+private: System::Void registerCourseMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	
+}
+private: System::Void registerStudentMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (currentUser == nullptr || currentUser->GetRole() != "Admin") {
+		MessageBox::Show("Access denied. Administrators only.", "Access Denied",
+			MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		return;
+	}
+	UARMS::frmStudent frmStud;
+	frmStud.ShowDialog();
+}
+private: System::Void registerFacultyMenu_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (currentUser == nullptr || currentUser->GetRole() != "Admin") {
+		MessageBox::Show("Access denied. Administrators only.", "Access Denied",
+			MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		return;
+	}
+	UARMS::frmStaff frmStf;
+	frmStf.ShowDialog();
+}
+};
 }
