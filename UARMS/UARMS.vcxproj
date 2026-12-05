@@ -123,6 +123,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Forms\Student\StudentDashboard.cpp" />
     <ClCompile Include="frmCourseRegistration.cpp" />
     <ClCompile Include="frmCourses.cpp" />
     <ClCompile Include="frmDepartment.cpp" />
@@ -132,10 +133,13 @@
     <ClCompile Include="frmStudent.cpp" />
     <ClCompile Include="frmViewRegisteredCourses.cpp" />
     <ClCompile Include="newfrmLogin.cpp" />
+    <ClCompile Include="StudentAcademicRecords.cpp" />
+    <ClCompile Include="StudentFees.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Faculty.h" />
+    <ClInclude Include="Forms\Student\StudentDashboard.h" />
     <ClInclude Include="frmCourseRegistration.h" />
     <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
@@ -162,6 +166,12 @@
     <ClInclude Include="Person.h" />
     <ClInclude Include="PasswordHasher.h" />
     <ClInclude Include="Student.h" />
+    <ClInclude Include="StudentAcademicRecords.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="StudentFees.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="frmCourses.resx">

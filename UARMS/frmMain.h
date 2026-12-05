@@ -1,5 +1,6 @@
 
 #pragma once
+
 #include "Person.h"
 #include "frmDepartment.h"
 #include "frmProgrammes.h"
@@ -8,6 +9,7 @@
 #include "frmStaff.h"
 #include "frmCourseRegistration.h"
 #include "frmViewRegisteredCourses.h"
+#include "Forms/Student/StudentDashboard.h"
 
 namespace UARMS {
 
@@ -18,9 +20,6 @@ namespace UARMS {
     using namespace System::Data;
     using namespace System::Drawing;
 
-    /// <summary>
-    /// Main MDI form (dashboard container)
-    /// </summary>
     public ref class frmMain : public System::Windows::Forms::Form
     {
     public:
@@ -42,22 +41,26 @@ namespace UARMS {
             }
         }
 
-    private: System::Windows::Forms::MenuStrip^ menuStrip1;
-    private: System::Windows::Forms::ToolStripMenuItem^ studentMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ registerCourseMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ viewGradesMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ facultyMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ enterGradesMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ generateReportMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ administrationMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ registerStudentMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ registerFacultyMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ systemSetupMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ addDepartmentMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ addProgrammeMenu;
-    private: System::Windows::Forms::ToolStripMenuItem^ addCourseMenu;
-
     private:
+        System::Windows::Forms::MenuStrip^ menuStrip1;
+        System::Windows::Forms::ToolStripMenuItem^ studentMenu;
+        System::Windows::Forms::ToolStripMenuItem^ studentDashboardMenu;
+        System::Windows::Forms::ToolStripMenuItem^ registerCourseMenu;
+        System::Windows::Forms::ToolStripMenuItem^ viewGradesMenu;
+
+        System::Windows::Forms::ToolStripMenuItem^ facultyMenu;
+        System::Windows::Forms::ToolStripMenuItem^ enterGradesMenu;
+        System::Windows::Forms::ToolStripMenuItem^ generateReportMenu;
+
+        System::Windows::Forms::ToolStripMenuItem^ administrationMenu;
+        System::Windows::Forms::ToolStripMenuItem^ registerStudentMenu;
+        System::Windows::Forms::ToolStripMenuItem^ registerFacultyMenu;
+
+        System::Windows::Forms::ToolStripMenuItem^ systemSetupMenu;
+        System::Windows::Forms::ToolStripMenuItem^ addDepartmentMenu;
+        System::Windows::Forms::ToolStripMenuItem^ addProgrammeMenu;
+        System::Windows::Forms::ToolStripMenuItem^ addCourseMenu;
+
         System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
@@ -65,15 +68,20 @@ namespace UARMS {
         void InitializeComponent(void)
         {
             this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
+
             this->studentMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
+            this->studentDashboardMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->registerCourseMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->viewGradesMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
+
             this->facultyMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->enterGradesMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->generateReportMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
+
             this->administrationMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->registerStudentMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->registerFacultyMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
+
             this->systemSetupMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->addDepartmentMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->addProgrammeMenu = (gcnew System::Windows::Forms::ToolStripMenuItem());
@@ -85,6 +93,7 @@ namespace UARMS {
             // menuStrip1
             this->menuStrip1->GripMargin = System::Windows::Forms::Padding(2, 2, 0, 2);
             this->menuStrip1->ImageScalingSize = System::Drawing::Size(24, 24);
+
             this->menuStrip1->Items->AddRange(
                 gcnew cli::array<System::Windows::Forms::ToolStripItem^>(4) {
                 this->studentMenu,
@@ -92,6 +101,7 @@ namespace UARMS {
                     this->administrationMenu,
                     this->systemSetupMenu
             });
+
             this->menuStrip1->Location = System::Drawing::Point(0, 0);
             this->menuStrip1->Name = L"menuStrip1";
             this->menuStrip1->Size = System::Drawing::Size(1083, 33);
@@ -100,13 +110,22 @@ namespace UARMS {
 
             // studentMenu
             this->studentMenu->DropDownItems->AddRange(
-                gcnew cli::array<System::Windows::Forms::ToolStripItem^>(2) {
-                this->registerCourseMenu,
+                gcnew cli::array<System::Windows::Forms::ToolStripItem^>(3) {
+                this->studentDashboardMenu,
+                    this->registerCourseMenu,
                     this->viewGradesMenu
             });
+
             this->studentMenu->Name = L"studentMenu";
             this->studentMenu->Size = System::Drawing::Size(89, 29);
             this->studentMenu->Text = L"Student";
+
+            // studentDashboardMenu
+            this->studentDashboardMenu->Name = L"studentDashboardMenu";
+            this->studentDashboardMenu->Size = System::Drawing::Size(237, 34);
+            this->studentDashboardMenu->Text = L"Student Dashboard";
+            this->studentDashboardMenu->Click += gcnew System::EventHandler(
+                this, &frmMain::studentDashboardMenu_Click);
 
             // registerCourseMenu
             this->registerCourseMenu->Name = L"registerCourseMenu";
@@ -128,6 +147,7 @@ namespace UARMS {
                 this->enterGradesMenu,
                     this->generateReportMenu
             });
+
             this->facultyMenu->Name = L"facultyMenu";
             this->facultyMenu->Size = System::Drawing::Size(82, 29);
             this->facultyMenu->Text = L"Faculty";
@@ -148,6 +168,7 @@ namespace UARMS {
                 this->registerStudentMenu,
                     this->registerFacultyMenu
             });
+
             this->administrationMenu->Name = L"administrationMenu";
             this->administrationMenu->Size = System::Drawing::Size(145, 29);
             this->administrationMenu->Text = L"Administration";
@@ -173,6 +194,7 @@ namespace UARMS {
                     this->addProgrammeMenu,
                     this->addCourseMenu
             });
+
             this->systemSetupMenu->Name = L"systemSetupMenu";
             this->systemSetupMenu->Size = System::Drawing::Size(136, 29);
             this->systemSetupMenu->Text = L"System Setup";
@@ -208,6 +230,7 @@ namespace UARMS {
             this->Name = L"frmMain";
             this->Text = L"UARMS";
             this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+
             this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(
                 this, &frmMain::frmMain_FormClosing);
 
@@ -219,7 +242,7 @@ namespace UARMS {
 
 #pragma endregion
 
-        // Shows or hides menus depending on the logged-in user's role
+        // Controls menu visibility according to the logged-in user's role
         void ApplyRole()
         {
             if (currentUser == nullptr)
@@ -236,109 +259,132 @@ namespace UARMS {
             this->Text = "UARMS - " + currentUser->GetFullName() + " (" + role + ")";
         }
 
-    private: System::Void frmMain_FormClosing(
-        System::Object^ sender,
-        System::Windows::Forms::FormClosingEventArgs^ e)
-    {
-        if (MessageBox::Show(
-            "Do you want to exit?",
-            "Confirm Exit",
-            MessageBoxButtons::YesNo,
-            MessageBoxIcon::Question) == System::Windows::Forms::DialogResult::No)
+    private:
+        System::Void frmMain_FormClosing(
+            System::Object^ sender,
+            System::Windows::Forms::FormClosingEventArgs^ e)
         {
-            e->Cancel = true;
-        }
-    }
-
-    private: System::Void addDepartmentMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        UARMS::frmDepartment frmDept;
-        frmDept.ShowDialog();
-    }
-
-    private: System::Void addProgrammeMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        UARMS::frmProgrammes frmProg;
-        frmProg.ShowDialog();
-    }
-
-    private: System::Void addCourseMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        UARMS::frmCourses frmCourse;
-        frmCourse.ShowDialog();
-    }
-
-           // Opens the course registration form for the logged-in student
-    private: System::Void registerCourseMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        if (currentUser == nullptr || currentUser->GetRole() != "Student")
-        {
-            MessageBox::Show(
-                "Only students can register courses.",
-                "Access Denied",
-                MessageBoxButtons::OK,
-                MessageBoxIcon::Warning);
-            return;
+            if (MessageBox::Show(
+                "Do you want to exit?",
+                "Confirm Exit",
+                MessageBoxButtons::YesNo,
+                MessageBoxIcon::Question) == System::Windows::Forms::DialogResult::No)
+            {
+                e->Cancel = true;
+            }
         }
 
-        UARMS::frmCourseRegistration registrationForm(currentUser);
-        registrationForm.ShowDialog();
-    }
-
-           // Opens the registered courses form for the logged-in student
-    private: System::Void viewRegisteredCoursesMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        if (currentUser == nullptr || currentUser->GetRole() != "Student")
+        // Opens the Student Dashboard
+        System::Void studentDashboardMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
         {
-            MessageBox::Show(
-                "Only students can view registered courses.",
-                "Access Denied",
-                MessageBoxButtons::OK,
-                MessageBoxIcon::Warning);
-            return;
+            if (currentUser == nullptr || currentUser->GetRole() != "Student")
+            {
+                MessageBox::Show(
+                    "Only students can access the student dashboard.",
+                    "Access Denied",
+                    MessageBoxButtons::OK,
+                    MessageBoxIcon::Warning);
+                return;
+            }
+
+            UARMS::StudentDashboard^ dashboard =
+                gcnew UARMS::StudentDashboard(currentUser);
+
+            dashboard->MdiParent = this;
+            dashboard->WindowState = FormWindowState::Maximized;
+            dashboard->Show();
         }
 
-        UARMS::frmViewRegisteredCourses viewForm(currentUser);
-        viewForm.ShowDialog();
-    }
-
-    private: System::Void registerStudentMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        if (currentUser == nullptr || currentUser->GetRole() != "Admin")
+        System::Void addDepartmentMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
         {
-            MessageBox::Show(
-                "Access denied. Administrators only.",
-                "Access Denied",
-                MessageBoxButtons::OK,
-                MessageBoxIcon::Warning);
-            return;
+            UARMS::frmDepartment frmDept;
+            frmDept.ShowDialog();
         }
 
-        UARMS::frmStudent frmStud;
-        frmStud.ShowDialog();
-    }
-
-    private: System::Void registerFacultyMenu_Click(
-        System::Object^ sender, System::EventArgs^ e)
-    {
-        if (currentUser == nullptr || currentUser->GetRole() != "Admin")
+        System::Void addProgrammeMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
         {
-            MessageBox::Show(
-                "Access denied. Administrators only.",
-                "Access Denied",
-                MessageBoxButtons::OK,
-                MessageBoxIcon::Warning);
-            return;
+            UARMS::frmProgrammes frmProg;
+            frmProg.ShowDialog();
         }
 
-        UARMS::frmStaff frmStf;
-        frmStf.ShowDialog();
-    }
+        System::Void addCourseMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
+        {
+            UARMS::frmCourses frmCourse;
+            frmCourse.ShowDialog();
+        }
+
+        // Opens course registration for the logged-in student
+        System::Void registerCourseMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
+        {
+            if (currentUser == nullptr || currentUser->GetRole() != "Student")
+            {
+                MessageBox::Show(
+                    "Only students can register courses.",
+                    "Access Denied",
+                    MessageBoxButtons::OK,
+                    MessageBoxIcon::Warning);
+                return;
+            }
+
+            UARMS::frmCourseRegistration registrationForm(currentUser);
+            registrationForm.ShowDialog();
+        }
+
+        // Opens registered courses for the logged-in student
+        System::Void viewRegisteredCoursesMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
+        {
+            if (currentUser == nullptr || currentUser->GetRole() != "Student")
+            {
+                MessageBox::Show(
+                    "Only students can view registered courses.",
+                    "Access Denied",
+                    MessageBoxButtons::OK,
+                    MessageBoxIcon::Warning);
+                return;
+            }
+
+            UARMS::frmViewRegisteredCourses viewForm(currentUser);
+            viewForm.ShowDialog();
+        }
+
+        System::Void registerStudentMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
+        {
+            if (currentUser == nullptr || currentUser->GetRole() != "Admin")
+            {
+                MessageBox::Show(
+                    "Access denied. Administrators only.",
+                    "Access Denied",
+                    MessageBoxButtons::OK,
+                    MessageBoxIcon::Warning);
+                return;
+            }
+
+            UARMS::frmStudent frmStud;
+            frmStud.ShowDialog();
+        }
+
+        System::Void registerFacultyMenu_Click(
+            System::Object^ sender, System::EventArgs^ e)
+        {
+            if (currentUser == nullptr || currentUser->GetRole() != "Admin")
+            {
+                MessageBox::Show(
+                    "Access denied. Administrators only.",
+                    "Access Denied",
+                    MessageBoxButtons::OK,
+                    MessageBoxIcon::Warning);
+                return;
+            }
+
+            UARMS::frmStaff frmStf;
+            frmStf.ShowDialog();
+        }
     };
 }
