@@ -312,3 +312,45 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+-- Student Course Registration Module
+
+CREATE TABLE `academic_semesters` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `AcademicYear` VARCHAR(20) NOT NULL,
+    `SemesterName` VARCHAR(30) NOT NULL,
+    `StartDate` DATE NOT NULL,
+    `EndDate` DATE NOT NULL,
+    `Status` VARCHAR(20) NOT NULL DEFAULT 'Closed',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_academic_semester` (`AcademicYear`, `SemesterName`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `registrations` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `StudentId` INT NOT NULL,
+    `AcademicSemesterId` INT NOT NULL,
+    `RegistrationDate` DATE NOT NULL,
+    `Status` VARCHAR(20) NOT NULL DEFAULT 'Draft',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_student_semester` (`StudentId`, `AcademicSemesterId`),
+    CONSTRAINT `fk_registration_student`
+        FOREIGN KEY (`StudentId`) REFERENCES `student` (`id`)
+        ON DELETE RESTRICT,
+    CONSTRAINT `fk_registration_semester`
+        FOREIGN KEY (`AcademicSemesterId`) REFERENCES `academic_semesters` (`id`)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `registration_courses` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `RegistrationId` INT NOT NULL,
+    `CourseId` INT NOT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_registration_course` (`RegistrationId`, `CourseId`),
+    CONSTRAINT `fk_regcourse_registration`
+        FOREIGN KEY (`RegistrationId`) REFERENCES `registrations` (`id`)
+        ON DELETE RESTRICT,
+    CONSTRAINT `fk_regcourse_course`
+        FOREIGN KEY (`CourseId`) REFERENCES `courses` (`id`)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
