@@ -123,17 +123,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="frmCourseRegistration.cpp" />
     <ClCompile Include="frmCourses.cpp" />
     <ClCompile Include="frmDepartment.cpp" />
     <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="frmProgrammes.cpp" />
     <ClCompile Include="frmStaff.cpp" />
     <ClCompile Include="frmStudent.cpp" />
+    <ClCompile Include="frmViewRegisteredCourses.cpp" />
     <ClCompile Include="newfrmLogin.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Faculty.h" />
+    <ClInclude Include="frmCourseRegistration.h" />
     <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -152,6 +155,7 @@
     <ClInclude Include="frmStudent.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmViewRegisteredCourses.h" />
     <ClInclude Include="newfrmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
