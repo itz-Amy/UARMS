@@ -1,3 +1,4 @@
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
@@ -172,56 +173,35 @@ INSERT INTO `users` (`id`, `PersonId`, `PasswordHash`, `Role`, `IsActive`) VALUE
 -- Indexes for dumped tables
 --
 
---
--- Indexes for table `courses`
---
 ALTER TABLE `courses`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `CourseCode` (`CourseCode`),
   ADD KEY `Programme` (`Programme`);
 
---
--- Indexes for table `department`
---
 ALTER TABLE `department`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `Department` (`Department`);
 
---
--- Indexes for table `person`
---
 ALTER TABLE `person`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `Email` (`Email`);
 
---
--- Indexes for table `programmes`
---
 ALTER TABLE `programmes`
   ADD PRIMARY KEY (`id`),
   ADD KEY `Department` (`Department`);
 
---
--- Indexes for table `staff`
---
 ALTER TABLE `staff`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `PersonId` (`PersonId`),
   ADD UNIQUE KEY `StaffNumber` (`StaffNumber`),
   ADD KEY `DepartmentId` (`DepartmentId`);
 
---
--- Indexes for table `student`
---
 ALTER TABLE `student`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `PersonId` (`PersonId`),
   ADD UNIQUE KEY `IndexNumber` (`IndexNumber`),
   ADD KEY `ProgrammeId` (`ProgrammeId`);
 
---
--- Indexes for table `users`
---
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `PersonId` (`PersonId`);
@@ -230,45 +210,24 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for dumped tables
 --
 
---
--- AUTO_INCREMENT for table `courses`
---
 ALTER TABLE `courses`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
---
--- AUTO_INCREMENT for table `department`
---
 ALTER TABLE `department`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
---
--- AUTO_INCREMENT for table `person`
---
 ALTER TABLE `person`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
---
--- AUTO_INCREMENT for table `programmes`
---
 ALTER TABLE `programmes`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
---
--- AUTO_INCREMENT for table `staff`
---
 ALTER TABLE `staff`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
---
--- AUTO_INCREMENT for table `student`
---
 ALTER TABLE `student`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
---
--- AUTO_INCREMENT for table `users`
---
 ALTER TABLE `users`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
@@ -276,43 +235,32 @@ ALTER TABLE `users`
 -- Constraints for dumped tables
 --
 
---
--- Constraints for table `courses`
---
 ALTER TABLE `courses`
   ADD CONSTRAINT `courses_ibfk_1` FOREIGN KEY (`Programme`) REFERENCES `programmes` (`id`) ON DELETE RESTRICT;
 
---
--- Constraints for table `programmes`
---
 ALTER TABLE `programmes`
   ADD CONSTRAINT `programmes_ibfk_1` FOREIGN KEY (`Department`) REFERENCES `department` (`id`) ON DELETE RESTRICT;
 
---
--- Constraints for table `staff`
---
 ALTER TABLE `staff`
   ADD CONSTRAINT `staff_ibfk_1` FOREIGN KEY (`PersonId`) REFERENCES `person` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `staff_ibfk_2` FOREIGN KEY (`DepartmentId`) REFERENCES `department` (`id`) ON DELETE SET NULL;
 
---
--- Constraints for table `student`
---
 ALTER TABLE `student`
   ADD CONSTRAINT `student_ibfk_1` FOREIGN KEY (`PersonId`) REFERENCES `person` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `student_ibfk_2` FOREIGN KEY (`ProgrammeId`) REFERENCES `programmes` (`id`) ON DELETE RESTRICT;
 
---
--- Constraints for table `users`
---
 ALTER TABLE `users`
   ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`PersonId`) REFERENCES `person` (`id`) ON DELETE CASCADE;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
--- Student Course Registration Module
+
+-- ==========================================
+-- STUDENT COURSE REGISTRATION MODULE
+-- ==========================================
 
 CREATE TABLE `academic_semesters` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -353,4 +301,49 @@ CREATE TABLE `registration_courses` (
     CONSTRAINT `fk_regcourse_course`
         FOREIGN KEY (`CourseId`) REFERENCES `courses` (`id`)
         ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ==========================================
+-- STUDENT FEES MODULE
+-- ==========================================
+
+CREATE TABLE `student_fees` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `StudentId` int(11) NOT NULL,
+    `AcademicSemesterId` int(11) NOT NULL,
+    `FeeName` varchar(150) NOT NULL,
+    `AmountDue` decimal(12,2) NOT NULL,
+    `DueDate` date DEFAULT NULL,
+    `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+    PRIMARY KEY (`id`),
+    KEY `fk_student_fees_student` (`StudentId`),
+    KEY `fk_student_fees_semester` (`AcademicSemesterId`),
+    CONSTRAINT `fk_student_fees_semester`
+        FOREIGN KEY (`AcademicSemesterId`)
+        REFERENCES `academic_semesters` (`id`)
+        ON UPDATE CASCADE,
+    CONSTRAINT `fk_student_fees_student`
+        FOREIGN KEY (`StudentId`)
+        REFERENCES `student` (`id`)
+        ON UPDATE CASCADE,
+    CONSTRAINT `chk_fee_amount`
+        CHECK (`AmountDue` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `fee_payments` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `FeeId` int(11) NOT NULL,
+    `AmountPaid` decimal(12,2) NOT NULL,
+    `PaymentDate` datetime DEFAULT current_timestamp(),
+    `PaymentMethod` varchar(50) DEFAULT NULL,
+    `ReferenceNumber` varchar(100) DEFAULT NULL,
+    `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+    PRIMARY KEY (`id`),
+    KEY `fk_fee_payments_fee` (`FeeId`),
+    CONSTRAINT `fk_fee_payments_fee`
+        FOREIGN KEY (`FeeId`)
+        REFERENCES `student_fees` (`id`)
+        ON UPDATE CASCADE,
+    CONSTRAINT `chk_payment_amount`
+        CHECK (`AmountPaid` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
