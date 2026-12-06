@@ -1,4 +1,5 @@
 #pragma once
+#include "DatabaseConfig.h"
 
 
 namespace UARMS {
@@ -21,9 +22,7 @@ namespace UARMS {
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
-		String^ ConnectionStr = "datasource = localhost;port=3306;"
-			"username = root; password = mysql; database = uarms;"
-			"SslMode = none;";
+		
 		int globalDeptID = 0;
 	
 
@@ -34,7 +33,8 @@ namespace UARMS {
 			//
 			//TODO: Add the constructor code here
 			//
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->CommandText = "SELECT * FROM department ORDER BY id DESC";
@@ -286,7 +286,8 @@ namespace UARMS {
 			if (sqlConn->State == ConnectionState::Open) {
 				sqlConn->Close();
 			}
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -342,7 +343,8 @@ namespace UARMS {
 			if (sqlConn->State == ConnectionState::Open) {
 				sqlConn->Close();
 			}
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -402,7 +404,8 @@ namespace UARMS {
 			if (sqlConn->State == ConnectionState::Open) {
 				sqlConn->Close();
 			}
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
@@ -440,7 +443,8 @@ namespace UARMS {
 			   if (sqlConn->State == ConnectionState::Open) {
 				   sqlConn->Close();
 			   }
-			   sqlConn->ConnectionString = ConnectionStr;
+			   sqlConn->ConnectionString =
+				   DatabaseConfig::GetConnectionString();
 			   sqlConn->Open();
 
 			   DataTable^ dt = gcnew DataTable();
@@ -463,7 +467,8 @@ namespace UARMS {
 			if (sqlConn->State == ConnectionState::Open) {
 				sqlConn->Close();
 			}
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
