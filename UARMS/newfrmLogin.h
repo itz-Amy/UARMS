@@ -3,6 +3,7 @@
 #include "Faculty.h"
 #include "Student.h" 
 #include "PasswordHasher.h"
+#include "DatabaseConfig.h"
 
 namespace UARMS {
 
@@ -26,9 +27,7 @@ namespace UARMS {
 		DataTable^ sqlDt = gcnew DataTable();
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
 		MySqlDataReader^ sqlDR;
-		String^ ConnectionStr = "datasource = localhost;port=3306;"
-			"username = root; password = mysql; database = uarms;"
-			"SslMode = none;";
+		
 
 
 	public:
@@ -201,7 +200,9 @@ namespace UARMS {
 		}
 
 		try {
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString =
+				DatabaseConfig::GetConnectionString();
+
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();

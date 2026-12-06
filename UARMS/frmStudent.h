@@ -1,5 +1,6 @@
 #pragma once
 #include "PasswordHasher.h"
+#include "DatabaseConfig.h"
 
 namespace UARMS {
 
@@ -21,9 +22,7 @@ namespace UARMS {
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
-		String^ ConnectionStr = "datasource = localhost;port=3306;"
-			"username = root; password = mysql; database = uarms;"
-			"SslMode = none;";
+		
 		int globalStudentID = 0;
 	
 		 int globalPersonID = 0;
@@ -53,7 +52,7 @@ namespace UARMS {
 		}
 		void LoadProgrammes() {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			DataTable^ dt = gcnew DataTable();
 			MySqlDataAdapter^ da = gcnew MySqlDataAdapter(
 				"SELECT id, Programme FROM programmes ORDER BY Programme", sqlConn);
@@ -66,7 +65,7 @@ namespace UARMS {
 
 		void LoadData() {
 			if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 			DataTable^ dt = gcnew DataTable();
 			MySqlDataAdapter^ da = gcnew MySqlDataAdapter(
 				"SELECT s.id, s.IndexNumber, p.FirstName, p.LastName, p.Email, "
@@ -93,7 +92,8 @@ namespace UARMS {
 
 		void RemovePerson(String^ email) {
 			try {
-				MySqlConnection^ c = gcnew MySqlConnection(ConnectionStr);
+				MySqlConnection^ c = gcnew MySqlConnection(
+					DatabaseConfig::GetConnectionString());
 				c->Open();
 				MySqlCommand^ d = gcnew MySqlCommand("DELETE FROM person WHERE Email = @email", c);
 				d->Parameters->AddWithValue("@email", email);
@@ -593,7 +593,7 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 
 	try {
 		if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-		sqlConn->ConnectionString = ConnectionStr;
+		sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 		sqlConn->Open();
 		sqlCmd->Connection = sqlConn;
 
@@ -688,7 +688,7 @@ private: System::Void btnFind_Click(System::Object^ sender, System::EventArgs^ e
 	}
 	try {
 		if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-		sqlConn->ConnectionString = ConnectionStr;
+		sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 		sqlConn->Open();
 		sqlCmd->Connection = sqlConn;
 		sqlCmd->Parameters->Clear();
@@ -744,7 +744,7 @@ private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^
 
 	try {
 		if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-		sqlConn->ConnectionString = ConnectionStr;
+		sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 		sqlConn->Open();
 		sqlCmd->Connection = sqlConn;
 
@@ -817,7 +817,7 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 	}
 	try {
 		if (sqlConn->State == ConnectionState::Open) { sqlConn->Close(); }
-		sqlConn->ConnectionString = ConnectionStr;
+		sqlConn->ConnectionString = DatabaseConfig::GetConnectionString();
 		sqlConn->Open();
 		sqlCmd->Connection = sqlConn;
 		sqlCmd->Parameters->Clear();
