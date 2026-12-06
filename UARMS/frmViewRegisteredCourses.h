@@ -2,7 +2,7 @@
 #pragma once
 
 #include "Person.h"
-
+#include "DatabaseConfig.h"
 namespace UARMS {
 
     using namespace System;
@@ -19,9 +19,7 @@ namespace UARMS {
         MySqlConnection^ sqlConn = gcnew MySqlConnection();
 
         String^ ConnectionStr =
-            "datasource=localhost;port=3306;"
-            "username=root;password=mysql;database=uarms;"
-            "SslMode=none;";
+            DatabaseConfig::GetConnectionString();
 
         Person^ currentUser = nullptr;
 
