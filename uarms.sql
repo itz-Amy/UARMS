@@ -21,14 +21,13 @@ SET time_zone = "+00:00";
 --
 -- Database: `uarms`
 --
+
 CREATE DATABASE IF NOT EXISTS `uarms` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `uarms`;
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `courses`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `courses` (
   `id` int NOT NULL,
@@ -40,38 +39,26 @@ CREATE TABLE `courses` (
   `CourseCredit` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `courses`
---
-
 INSERT INTO `courses` (`id`, `Programme`, `Level`, `Semester`, `CourseCode`, `CourseTitle`, `CourseCredit`) VALUES
 (1, 1, 200, 'Semester 1', 'CS212', 'Object Oriented Programming', 1),
 (3, 2, 100, 'Semester 1', 'EC101', 'Introduction to Economics', 3);
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `department`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `department` (
   `id` int NOT NULL,
   `Department` varchar(200) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `department`
---
-
 INSERT INTO `department` (`id`, `Department`) VALUES
 (1, 'CSIS Department'),
 (3, 'ECONS Department');
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `person`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `person` (
   `id` int NOT NULL,
@@ -84,18 +71,12 @@ CREATE TABLE `person` (
   `Address` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `person`
---
-
 INSERT INTO `person` (`id`, `FirstName`, `LastName`, `DOB`, `Gender`, `Email`, `Phone`, `Address`) VALUES
 (1, 'System', 'Admin', NULL, NULL, 'admin@ashesi.edu.gh', NULL, NULL);
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `programmes`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `programmes` (
   `id` int NOT NULL,
@@ -104,19 +85,13 @@ CREATE TABLE `programmes` (
   `Programmetype` varchar(50) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `programmes`
---
-
 INSERT INTO `programmes` (`id`, `Department`, `Programme`, `Programmetype`) VALUES
 (1, 1, 'Computer Science', 'BSc'),
 (2, 3, 'Economics', 'BSc');
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `staff`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `staff` (
   `id` int NOT NULL,
@@ -127,18 +102,12 @@ CREATE TABLE `staff` (
   `StaffType` varchar(20) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `staff`
---
-
 INSERT INTO `staff` (`id`, `PersonId`, `StaffNumber`, `DepartmentId`, `Position`, `StaffType`) VALUES
 (1, 1, 'A001', NULL, 'Administrator', 'Admin');
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `student`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `student` (
   `id` int NOT NULL,
@@ -149,10 +118,8 @@ CREATE TABLE `student` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
-
---
 -- Table structure for table `users`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `users` (
   `id` int NOT NULL,
@@ -162,16 +129,12 @@ CREATE TABLE `users` (
   `IsActive` tinyint NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `users`
---
-
 INSERT INTO `users` (`id`, `PersonId`, `PasswordHash`, `Role`, `IsActive`) VALUES
 (1, 1, '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1, 1);
 
---
--- Indexes for dumped tables
---
+-- --------------------------------------------------------
+-- Indexes
+-- --------------------------------------------------------
 
 ALTER TABLE `courses`
   ADD PRIMARY KEY (`id`),
@@ -206,9 +169,9 @@ ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `PersonId` (`PersonId`);
 
---
--- AUTO_INCREMENT for dumped tables
---
+-- --------------------------------------------------------
+-- AUTO_INCREMENT
+-- --------------------------------------------------------
 
 ALTER TABLE `courses`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
@@ -231,9 +194,9 @@ ALTER TABLE `student`
 ALTER TABLE `users`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
---
--- Constraints for dumped tables
---
+-- --------------------------------------------------------
+-- Foreign key constraints
+-- --------------------------------------------------------
 
 ALTER TABLE `courses`
   ADD CONSTRAINT `courses_ibfk_1` FOREIGN KEY (`Programme`) REFERENCES `programmes` (`id`) ON DELETE RESTRICT;
@@ -302,6 +265,32 @@ CREATE TABLE `registration_courses` (
         FOREIGN KEY (`CourseId`) REFERENCES `courses` (`id`)
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ==========================================
+-- STUDENT ACADEMIC GRADES MODULE
+-- ==========================================
+
+CREATE TABLE `student_grades` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `RegistrationCourseId` int(11) NOT NULL,
+    `Score` decimal(5,2) DEFAULT NULL,
+    `LetterGrade` varchar(2) DEFAULT NULL,
+    `GradePoint` decimal(3,2) DEFAULT NULL,
+    `GradeStatus` enum('Pending','Published') DEFAULT 'Pending',
+    `GradedAt` datetime DEFAULT NULL,
+    `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+    `UpdatedAt` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `RegistrationCourseId` (`RegistrationCourseId`),
+    CONSTRAINT `fk_student_grades_registration_course`
+        FOREIGN KEY (`RegistrationCourseId`)
+        REFERENCES `registration_courses` (`id`)
+        ON UPDATE CASCADE,
+    CONSTRAINT `chk_student_grade_score`
+        CHECK (`Score` IS NULL OR (`Score` >= 0 AND `Score` <= 100)),
+    CONSTRAINT `chk_student_grade_point`
+        CHECK (`GradePoint` IS NULL OR (`GradePoint` >= 0 AND `GradePoint` <= 4))
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ==========================================
 -- STUDENT FEES MODULE
